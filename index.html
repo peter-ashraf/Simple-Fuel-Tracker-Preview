@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta
+      name="description"
+      content="Track your vehicle fuel consumption, mileage and costs offline. Installable PWA."
+    />
+    <meta name="theme-color" id="theme-color-meta" content="#f8fafc" />
+    <script>
+      // Set the theme and UI surface background before first paint for iOS status bar parity.
+      try {
+        var isLocal = /^(localhost|127\.0\.0\.1|192\.168\.)/.test(location.hostname);
+        var t = JSON.parse((isLocal ? localStorage.getItem('sft-sandbox-fueltracker-theme') : null) || localStorage.getItem('fueltracker-theme') || '"system"');
+        var ui = JSON.parse((isLocal ? localStorage.getItem('sft-sandbox-fueltracker-ui-style-v1') : null) || localStorage.getItem('fueltracker-ui-style-v1') || '"classic"');
+        var d = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        var bg = ui === 'liquid' ? (d ? '#05090f' : '#f4f7f9') : (d ? '#000000' : '#f8fafc');
+        document.documentElement.classList.add(d ? 'dark' : 'light');
+        document.documentElement.dataset.uiStyle = ui === 'liquid' ? 'liquid' : 'classic';
+        document.documentElement.style.backgroundColor = bg;
+        document.getElementById('theme-color-meta').setAttribute('content', bg);
+      } catch (e) {}
+    </script>
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="default"
+    />
+    <meta name="apple-mobile-web-app-title" content="FuelTrack" />
+    <link rel="icon" type="image/png" href="icon.png" />
+    <link rel="apple-touch-icon" href="ios/180.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>Fuel Tracker — Track your mileage & costs</title>
+    <script type="module" crossorigin src="/Simple-Fuel-Tracker-Preview/assets/index-BOSrQFRQ.js"></script>
+    <link rel="modulepreload" crossorigin href="/Simple-Fuel-Tracker-Preview/assets/vendor-react-CQsWJQ7J.js">
+    <link rel="modulepreload" crossorigin href="/Simple-Fuel-Tracker-Preview/assets/vendor-ui-qQpY7aYk.js">
+    <link rel="modulepreload" crossorigin href="/Simple-Fuel-Tracker-Preview/assets/vendor-charts-DKEjrqiD.js">
+    <link rel="stylesheet" crossorigin href="/Simple-Fuel-Tracker-Preview/assets/index-Cl9uQxb_.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
